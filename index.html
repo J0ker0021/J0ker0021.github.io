@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasdeep Singh | Aerospace Engineering Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0a0e27;
+            --darker-bg: #050814;
+            --accent-cyan: #00d9ff;
+            --accent-blue: #0066ff;
+            --text-light: #e0e6ed;
+            --text-muted: #8892a6;
+            --card-bg: #1a1f3a;
+            --card-hover: #242b47;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--darker-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+        }
+
+        .orbital-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.3;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 50%;
+            animation: rotate 30s linear infinite;
+        }
+
+        .orbit-1 {
+            width: 300px;
+            height: 300px;
+            top: 20%;
+            left: 10%;
+        }
+
+        .orbit-2 {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            right: 10%;
+            animation-duration: 40s;
+            animation-direction: reverse;
+        }
+
+        .orbit-3 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: 40%;
+            animation-duration: 25s;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-style: italic;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            border: 2px solid var(--accent-cyan);
+            background: transparent;
+            color: var(--accent-cyan);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-cyan);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: var(--darker-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--darker-bg);
+        }
+
+        .btn-primary::before {
+            background: var(--accent-blue);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--accent-cyan);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--dark-bg);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .about-details {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .detail-item span {
+            color: var(--text-light);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .skill-category h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 217, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            font-family: 'Roboto Mono', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: var(--accent-cyan);
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--darker-bg);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: var(--dark-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.3);
+        }
+
+        .project-card.flagship {
+            border: 2px solid var(--accent-cyan);
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(0, 217, 255, 0.05) 100%);
+        }
+
+        .flagship-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-cyan);
+            color: var(--darker-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+        }
+
+        .project-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .project-specs {
+            background: rgba(0, 217, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 3px solid var(--accent-cyan);
+        }
+
+        .project-specs h4 {
+            color: var(--accent-cyan);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-specs ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-specs li {
+            padding: 0.3rem 0;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .project-specs li::before {
+            content: '▸ ';
+            color: var(--accent-cyan);
+            margin-right: 0.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .project-tag {
+            background: rgba(0, 102, 255, 0.2);
+            padding: 0.4rem 0.9rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 102, 255, 0.4);
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-cyan);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 217, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 0.9rem;
+            color: var(--text-light);
+            font-family: 'Space Grotesk', sans-serif;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-details {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .scroll-indicator::before {
+            content: '▼';
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="orbital-background">
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <div class="orbit orbit-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1>JASDEEP SINGH</h1>
+            <p class="subtitle">AEROSPACE ENGINEERING STUDENT, CSULB</p>
+            <p class="tagline">"Building systems that work in the harshest environment known: space"</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#" class="btn" onclick="downloadResume(event)">Download Resume</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>ABOUT</h2>
+            <div class="about-content">
+                <p>Aerospace engineering student at California State University, Long Beach, specializing in space systems and structures. Currently contributing to the Long Beach Rocketry structures team for NASA Student Launch 2026, where I design and fabricate composite components for high-performance rocket systems.</p>
+                <p>My work focuses on the intersection of thermal management, power systems, and structural design for space applications. I bring hands-on experience with CAD modeling, finite element analysis, and systems engineering to create innovative solutions for complex aerospace challenges.</p>
+                <p>Passionate about advancing space debris remediation technologies and developing sustainable orbital systems. I combine technical expertise with a systems-thinking approach to tackle the most challenging problems in aerospace engineering.</p>
+                
+                <div class="about-details">
+                    <div class="detail-item">
+                        <strong>GRADUATION</strong>
+                        <span>CSULB Class of 2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>CURRENT TEAM</strong>
+                        <span>Long Beach Rocketry<br>NASA Student Launch 2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>LANGUAGES</strong>
+                        <span>English, Punjabi, Urdu</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>AVAILABILITY</strong>
+                        <span>Open to Relocation<br>Hybrid/Remote</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>SKILLS & EXPERTISE</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Technical Software</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SolidWorks</span>
+                        <span class="skill-tag">CATIA V5</span>
+                        <span class="skill-tag">MATLAB/Simulink</span>
+                        <span class="skill-tag">Simscape</span>
+                        <span class="skill-tag">AutoCAD</span>
+                        <span class="skill-tag">OpenRocket</span>
+                        <span class="skill-tag">FEA/FEM</span>
+                        <span class="skill-tag">Flow Simulation</span>
+                        <span class="skill-tag">Excel</span>
+                        <span class="skill-tag">PowerPoint</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Core Coursework</h3>
+                    <div class="skill-tags">
+                        <span class="badge">Thermodynamics</span>
+                        <span class="badge">Fluid Mechanics</span>
+                        <span class="badge">Control Systems</span>
+                        <span class="badge">Aerospace Structures</span>
+                        <span class="badge">Systems Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>FEATURED PROJECTS</h2>
+            <div class="projects-grid">
+                <!-- Project 1 - Flagship -->
+                <div class="project-card flagship">
+                    <span class="flagship-badge">FLAGSHIP PROJECT</span>
+                    <div class="project-content">
+                        <h3>LEO Debris Removal Satellite</h3>
+                        <p>Senior design capstone project developing an autonomous satellite system for active debris removal in Low Earth Orbit. Designed to target and neutralize 100,000+ debris pieces ranging from 1-10 cm in a 750 km polar orbit, utilizing advanced laser ablation and mmWave radar detection technology.</p>
+                        
+                        <div class="project-specs">
+                            <h4>SYSTEM SPECIFICATIONS</h4>
+                            <ul>
+                                <li><strong>Mission Profile:</strong> 100,000 debris pieces, 1-10 cm range, 750 km polar orbit</li>
+                                <li><strong>Payload:</strong> L'ADROIT laser system + 94 GHz mmWave radar</li>
+                                <li><strong>Power System:</strong> 25-28 kW GaAs solar array (66 m²), NiH₂ battery, zero downtime</li>
+                                <li><strong>Thermal Management:</strong> MCHS + LHP cooling, 39 m² radiator, 41.23°C junction temperature</li>
+                            </ul>
+                        </div>
+                        
+                        <p><strong>My Contributions:</strong> Led the design and analysis of the solar power subsystem and thermal management system. Performed detailed calculations for power generation, battery sizing, and heat dissipation. Developed integrated thermal control architecture ensuring continuous operation in harsh orbital environment.</p>
+                        
+                        <div class="project-tags">
+                            <span class="project-tag">Systems Engineering</span>
+                            <span class="project-tag">Thermal Analysis</span>
+                            <span class="project-tag">Power Systems</span>
+                            <span class="project-tag">SolidWorks</span>
+                            <span class="project-tag">Space Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>NASA Student Launch 2026</h3>
+                        <p>Active member of Long Beach Rocketry's structures team, designing and fabricating fiberglass nosecone molds for high-power competition rockets. Responsible for aerodynamic optimization, structural analysis, and composite manufacturing using wet layup techniques.</p>
+                        
+                        <div class="project-specs">
+                            <h4>PROJECT SCOPE</h4>
+                            <ul>
+                                <li>Fiberglass nosecone mold design and fabrication</li>
+                                <li>Computational flow analysis for drag optimization</li>
+                                <li>FEA stress analysis for flight loads and recovery</li>
+                                <li>Hands-on composite wet layup manufacturing</li>
+                                <li>OpenRocket trajectory and stability simulations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-tags">
+                            <span class="project-tag">Composites</span>
+                            <span class="project-tag">SolidWorks</span>
+                            <span class="project-tag">FEA</span>
+                            <span class="project-tag">Manufacturing</span>
+                            <span class="project-tag">OpenRocket</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Butterfly Valve Assembly</h3>
+                        <p>Comprehensive parametric CAD project demonstrating proficiency in CATIA V5. Developed a complete mechanical assembly from individual part modeling to final assembly, including detailed 2D technical drawings prepared to industry manufacturing standards.</p>
+                        
+                        <div class="project-specs">
+                            <h4>DELIVERABLES</h4>
+                            <ul>
+                                <li>Full parametric assembly design in CATIA V5</li>
+                                <li>Individual component modeling with design intent</li>
+                                <li>2D technical drawings with GD&T tolerancing</li>
+                                <li>Manufacturing-ready documentation</li>
+                                <li>Complete CAD files available for review</li>
+                            </ul>
+                        </div>
+                        
+                        <p><strong>Note:</strong> Full CAD files and technical drawings available via Google Drive upon request.</p>
+                        
+                        <div class="project-tags">
+                            <span class="project-tag">CATIA V5</span>
+                            <span class="project-tag">Parametric Design</span>
+                            <span class="project-tag">Technical Drawing</span>
+                            <span class="project-tag">GD&T</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>GET IN TOUCH</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉</div>
+                        <div>
+                            <a href="mailto:jasdeepsingh@example.com">jasdeepsingh@example.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">☎</div>
+                        <div>
+                            <a href="tel:+18182120001">(818) 212-0001</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">in</div>
+                        <div>
+                            <a href="https://linkedin.com/in/jasdeep-singh-1bb791372" target="_blank">linkedin.com/in/jasdeep-singh-1bb791372</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            Van Nuys, CA<br>
+                            <span style="font-size: 0.9rem; color: var(--text-muted);">Open to relocation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jasdeep Singh. All rights reserved. | Aerospace Engineering Portfolio</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generate stars
+        function createStars() {
+            const background = document.querySelector('.orbital-background');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                background.appendChild(star);
+            }
+        }
+
+        // Intersection Observer for section animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            alert('Thank you for your message! This is a prototype, so the form data is not actually sent. In production, this would be connected to a backend service.');
+            form.reset();
+        }
+
+        // Resume download handler
+        function downloadResume(event) {
+            event.preventDefault();
+            alert('Resume download functionality would be connected here. In production, this would trigger a PDF download.');
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createStars();
+            document.querySelector('#hero').classList.add('visible');
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('#hero');
+            if (hero) {
+                hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
